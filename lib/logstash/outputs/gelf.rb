@@ -79,11 +79,11 @@ class LogStash::Outputs::Gelf < LogStash::Outputs::Base
   end
 
   def register
-    require "gelf" # rubygem 'gelf'
+    require "gelf_redux" # rubygem 'gelf_redux'
     option_hash = Hash.new
 
     #@gelf = GELF::Notifier.new(@host, @port, @chunksize, option_hash)
-    @gelf ||= GELF::Notifier.new(@host, @port, @chunksize, { :protocol => GELF::Protocol.const_get(@protocol) })
+    @gelf ||= GELF::Notifier.new(@host, @port, @chunksize, { 'protocol' => GELF::Protocol.const_get(@protocol) })
 
     # This sets the 'log level' of gelf; since we're forwarding messages, we'll
     # want to forward *all* messages, so set level to 0 so all messages get
