@@ -1,6 +1,6 @@
 # encoding: utf-8
 require_relative "../spec_helper"
-require "gelf"
+require "gelf_redux"
 
 describe LogStash::Outputs::Gelf do
 
@@ -10,6 +10,25 @@ describe LogStash::Outputs::Gelf do
   it "should register without errors" do
     plugin = LogStash::Plugin.lookup("output", "gelf").new("host" => host, "port" => port)
     expect { plugin.register }.to_not raise_error
+  end
+
+  describe "transport selection" do
+    it "uses UDP by default" do
+      plugin = LogStash::Outputs::Gelf.new("host" => host, "port" => port)
+      plugin.register
+      expect(plugin.gelf.instance_variable_get(:@sender)).to be_a(GELF::Transport::UDP)
+    end
+
+    context "with a TCP listener" do
+      let(:server) { TCPServer.new("127.0.0.1", 0) }
+      after(:each) { server.close }
+
+      it "uses TCP when the protocol is TCP" do
+        plugin = LogStash::Outputs::Gelf.new("host" => "127.0.0.1", "port" => server.addr[1], "protocol" => "TCP")
+        plugin.register
+        expect(plugin.gelf.instance_variable_get(:@sender)).to be_a(GELF::Transport::TCP)
+      end
+    end
   end
 
   describe "#send" do

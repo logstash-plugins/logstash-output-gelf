@@ -1,3 +1,6 @@
+## 3.1.9
+  - Fix: replace the archived `gelf` gem with the maintained `gelf_redux` gem, so the plugin loads on Logstash 9.4+ (`uninitialized constant GELF::Notifier::Fixnum`) [#41](https://github.com/logstash-plugins/logstash-output-gelf/pull/41)
+
 ## 3.1.8
   - Changed reference in documentatation to refer to `stable` version of GELF Payload specification [#33](https://github.com/logstash-plugins/logstash-output-gelf/pull/33)
 
